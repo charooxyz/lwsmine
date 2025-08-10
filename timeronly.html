@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Minimum Mine Time</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+    }
+    .green { color: green; font-weight: bold; font-size: 20px; }
+  </style>
+</head>
+<body>
+  <p class="green" id="minTimeOutput"></p>
+
+  <script>
+    function updateMinMineTime() {
+      const now = new Date();
+      const serverNow = new Date(now.getTime() - 6 * 3600000); // Server UTC-6
+
+      // Cutoff = 00:10:00 next day server time
+      const cutoff = new Date(serverNow);
+      cutoff.setDate(cutoff.getDate() + 1);
+      cutoff.setHours(0, 10, 0, 0);
+
+      // Time difference
+      const requiredMs = cutoff - serverNow;
+      const reqHours = Math.floor(requiredMs / 3600000);
+      const reqMinutes = Math.floor((requiredMs % 3600000) / 60000);
+      const reqSeconds = Math.floor((requiredMs % 60000) / 1000);
+
+      document.getElementById("minTimeOutput").innerHTML =
+        `Minimum mine time to be safe: ${reqHours}h ${reqMinutes}m ${reqSeconds}s`;
+    }
+
+    setInterval(updateMinMineTime, 1000);
+    updateMinMineTime();
+  </script>
+</body>
+</html>
